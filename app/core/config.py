@@ -8,7 +8,7 @@ class Settings(BaseSettings):
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
-    APP_NAME: str = "Enterprise Knowledge Assistant"
+    APP_NAME: str = "RAG Knowledge Assistant"
     APP_VERSION: str = "1.0.0"
 
     # LLM
