@@ -16,7 +16,7 @@ except Exception:
 
 API = "http://127.0.0.1:8000"
 
-st.set_page_config(page_title="Enterprise Knowledge Assistant", page_icon="📄")
+st.set_page_config(page_title="RAG Knowledge Assistant", page_icon="📄")
 
 
 @st.cache_resource(show_spinner="Starting the backend (first load takes about a minute)...")
@@ -50,7 +50,7 @@ if ensure_api() == "failed":
     st.error("The backend did not start. Check the app logs.")
     st.stop()
 
-st.title("📄 Enterprise Knowledge Assistant")
+st.title("📄 RAG Knowledge Assistant")
 
 if "session_id" not in st.session_state:
     st.session_state.session_id = str(uuid.uuid4())
