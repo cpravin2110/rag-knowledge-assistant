@@ -7,3 +7,4 @@ chroma_eval/
 data/
 evaluation/docs/
 .streamlit/secrets.toml
+.vscode/
