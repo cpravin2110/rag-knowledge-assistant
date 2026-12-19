@@ -1,7 +1,9 @@
 import json
 from collections import defaultdict
 
-from app.rag.reranker.cross_encoder import reranker
+from app.rag.reranker.cross_encoder import Reranker, reranker
+
+mini = Reranker("cross-encoder/ms-marco-MiniLM-L-6-v2")
 from app.rag.retrieval.hybrid import hybrid_retriever
 from app.rag.vectorstores.chroma import vector_store
 
@@ -25,12 +27,15 @@ def hybrid_wide(q):
 def hybrid_rerank(q):
     return reranker.rerank(q, hybrid_retriever.retrieve(q, k=20), top_k=K)
 
+def hybrid_rerank_mini(q):
+    return mini.rerank(q, hybrid_retriever.retrieve(q, k=20), top_k=K)
 
 SYSTEMS = {
     "dense": dense,
     "hybrid": hybrid,
     "hybrid (20 candidates)": hybrid_wide,
     "hybrid+rerank": hybrid_rerank,
+    "hybrid+rerank (MiniLM)": hybrid_rerank_mini,
 }
 
 
